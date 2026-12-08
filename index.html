@@ -3,277 +3,430 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ali Hashemi Rafsanjani | AI/ML & RAG Specialist • Full-Stack Developer</title>
+    <title>Ali Hashemi Rafsanjani | RAG Systems & Full-Stack AI Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --bg-primary: #060911;
+            --accent-sky: #38bdf8;
+            --accent-indigo: #818cf8;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #090d16;
+            background-color: var(--bg-primary);
             color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px;
         }
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .spotlight-card {
+            position: relative;
+            background: rgba(13, 19, 33, 0.75);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
-        .glass-card {
-            background: rgba(17, 24, 39, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            transition: all 0.3s ease;
+
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.12), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
-        .glass-card:hover {
-            border-color: rgba(56, 189, 248, 0.45);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px -10px rgba(14, 165, 233, 0.2);
+
+        .spotlight-card:hover::before { opacity: 1; }
+        .spotlight-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-3px);
         }
+
         .gradient-text {
-            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #e879f9 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        .terminal-glow {
+            box-shadow: 0 0 50px -12px rgba(56, 189, 248, 0.22);
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(56, 189, 248, 0.25); }
+            50% { border-color: rgba(56, 189, 248, 0.65); }
+        }
+        .active-node { animation: pulse-border 2s infinite; }
     </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 border border-sky-500/40 text-sky-300 text-xs mono shadow-2xl">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Copied to clipboard!</span>
+    </div>
+
     <!-- Navbar -->
-    <nav class="fixed top-0 w-full z-50 bg-[#090d16]/85 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-xl font-bold tracking-tight text-white">
-                rafsan<span class="text-sky-400">.dev</span>
+    <nav class="fixed top-0 w-full z-40 bg-[#060911]/80 backdrop-blur-xl border-b border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-6 py-3.5 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+                <span class="w-2.5 h-2.5 rounded-sm bg-sky-400 rotate-45"></span>
+                <span>rafsan<span class="text-sky-400">.ai</span></span>
             </a>
-            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
-                <a href="#about" class="hover:text-sky-400 transition">About</a>
+            <div class="hidden md:flex space-x-7 text-xs font-medium uppercase tracking-wider text-slate-400">
+                <a href="#sandbox" class="hover:text-sky-400 transition">RAG Sandbox</a>
                 <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
-                <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
-                <a href="#skills" class="hover:text-sky-400 transition">Tech Stack</a>
-                <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
+                <a href="#projects" class="hover:text-sky-400 transition">Systems</a>
+                <a href="#skills" class="hover:text-sky-400 transition">Stack</a>
             </div>
-            <a href="mailto:rafsan4576@gmail.com" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-500/30 rounded-lg hover:bg-sky-500 hover:text-white transition">
-                Hire / Collaborate
-            </a>
+            <div class="flex items-center gap-2.5">
+                <button onclick="copyEmail()" class="px-3 py-1.5 text-xs mono bg-slate-800/90 hover:bg-slate-800 text-slate-300 border border-slate-700 rounded-lg transition flex items-center gap-1.5" title="Copy Email">
+                    <i class="fa-regular fa-copy text-sky-400"></i>
+                    <span class="hidden sm:inline">rafsan4576@gmail.com</span>
+                </button>
+                <a href="mailto:rafsan4576@gmail.com" class="px-3.5 py-1.5 text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-lg transition">
+                    Hire Me
+                </a>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="about" class="pt-32 pb-20 px-6 max-w-6xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium mb-6">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Available for AI/ML Engineering, RAG Systems & Full-Stack Roles
-        </div>
-        
-        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
-            Ali Hashemi Rafsanjani<br>
-            <span class="gradient-text">RAG Specialist & Full-Stack AI Developer</span>
-        </h1>
-        
-        <p class="text-lg md:text-xl text-slate-400 max-w-3xl leading-relaxed mb-8">
-            AI/ML Research & Full-Stack Developer specializing in <strong class="text-slate-200">Retrieval-Augmented Generation (RAG)</strong>, local LLM inference, vector search architectures, and scalable web applications. Turning raw data and open-source models into reliable, production-ready AI services.
-        </p>
+    <!-- Hero + Interactive RAG Sandbox -->
+    <section id="sandbox" class="pt-28 pb-20 px-6 max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Left Pitch -->
+            <div class="lg:col-span-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium mb-5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Open to AI/ML Engineer & Full-Stack Roles
+                </div>
 
-        <div class="flex flex-wrap gap-4 mb-12">
-            <a href="#projects" class="px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition flex items-center gap-2">
-                View Featured Systems <i class="fa-solid fa-arrow-down text-sm"></i>
-            </a>
-            <a href="https://github.com/rafsanoo1" target="_blank" class="px-6 py-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-medium transition flex items-center gap-2">
-                <i class="fa-brands fa-github"></i> GitHub
-            </a>
-            <a href="https://linkedin.com/in/ali-hashemi-rafsanjani" target="_blank" class="px-6 py-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-medium transition flex items-center gap-2">
-                <i class="fa-brands fa-linkedin text-sky-400"></i> LinkedIn
-            </a>
-            <a href="https://app.easy.jobs/profile/ali-hashemi-rafsanjani" target="_blank" class="px-6 py-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-300 font-medium transition flex items-center gap-2">
-                <i class="fa-solid fa-briefcase text-indigo-400"></i> Easy.Jobs
-            </a>
-        </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.12] mb-5">
+                    Ali Hashemi<br>
+                    <span class="gradient-text">Rafsanjani</span>
+                </h1>
 
-        <!-- Quick Metrics Bar -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-slate-800/80">
-            <div>
-                <div class="text-2xl font-bold text-white mono">RAG & LLMs</div>
-                <div class="text-xs text-slate-400 mt-1">FAISS • BGE Embeddings • Ollama</div>
+                <p class="text-base sm:text-lg text-slate-300 font-medium mb-3">
+                    RAG Service Specialist • Applied AI/ML & Full-Stack Developer
+                </p>
+
+                <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-7">
+                    I engineer hallucination-guarded <strong class="text-slate-200">Retrieval-Augmented Generation</strong> pipelines, offline edge-AI inference architectures, and full-stack platforms using Python, FastAPI, FAISS, Django, and React.
+                </p>
+
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <a href="#projects" class="px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold transition flex items-center gap-2">
+                        Explore Systems <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="https://github.com/rafsanoo1" target="_blank" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-sm font-medium transition flex items-center gap-2">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/ali-hashemi-rafsanjani" target="_blank" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-sm font-medium transition flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-sky-400"></i> LinkedIn
+                    </a>
+                    <a href="https://app.easy.jobs/profile/ali-hashemi-rafsanjani" target="_blank" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium transition flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-indigo-400"></i> Easy.Jobs
+                    </a>
+                </div>
+
+                <!-- Micro Metrics -->
+                <div class="grid grid-cols-3 gap-4 pt-5 border-t border-slate-800/80 text-xs">
+                    <div>
+                        <span class="block text-lg font-bold text-white mono">384-dim</span>
+                        <span class="text-slate-400">BGE + FAISS Indexing</span>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-bold text-white mono">Guardrails</span>
+                        <span class="text-slate-400">Threshold Rejection</span>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-bold text-white mono">Full-Stack</span>
+                        <span class="text-slate-400">FastAPI • Django • React</span>
+                    </div>
+                </div>
             </div>
-            <div>
-                <div class="text-2xl font-bold text-white mono">Full-Stack</div>
-                <div class="text-xs text-slate-400 mt-1">FastAPI • Django • React • ASP.NET</div>
+
+            <!-- Right Interactive RAG Pipeline Simulator -->
+            <div class="lg:col-span-6">
+                <div class="rounded-2xl bg-[#0a0f1d] border border-sky-500/30 terminal-glow overflow-hidden">
+                    <!-- Terminal Header -->
+                    <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            <span class="ml-2 text-xs mono text-slate-400">docusense-rag-engine — interactive demo</span>
+                        </div>
+                        <span class="text-[10px] mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Qwen3 + FAISS</span>
+                    </div>
+
+                    <!-- Simulator Body -->
+                    <div class="p-5 space-y-4">
+                        <div class="text-xs text-slate-400">
+                            Test how my <span class="text-sky-400 font-medium">DocuSense RAG Service</span> retrieves context & blocks hallucinations. Click a test query:
+                        </div>
+
+                        <!-- Preset Query Chips -->
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="runRagDemo(0)" class="rag-btn text-left text-xs mono px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-sky-500/20 hover:border-sky-400 border border-slate-700 text-slate-200 transition">
+                                "What RAG stack does Ali use?"
+                            </button>
+                            <button onclick="runRagDemo(1)" class="rag-btn text-left text-xs mono px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-sky-500/20 hover:border-sky-400 border border-slate-700 text-slate-200 transition">
+                                "Tell me about Tappware R&D"
+                            </button>
+                            <button onclick="runRagDemo(2)" class="rag-btn text-left text-xs mono px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-rose-500/20 hover:border-rose-400 border border-slate-700 text-rose-300 transition">
+                                "What is Bitcoin's price today?" (Out-of-scope)
+                            </button>
+                        </div>
+
+                        <!-- Live Telemetry Output -->
+                        <div id="rag-output" class="p-4 rounded-xl bg-[#05080f] border border-slate-800/90 mono text-xs space-y-2.5 min-h-[210px]">
+                            <div class="flex justify-between text-slate-500">
+                                <span>STATUS: <span class="text-emerald-400">READY</span></span>
+                                <span>THRESHOLD: 0.62</span>
+                            </div>
+                            <div class="text-slate-300 leading-relaxed">
+                                <span class="text-sky-400">&gt;</span> Click any prompt above to inspect vector similarity score, retrieved chunk source, and guardrail decision in real time.
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div>
-                <div class="text-2xl font-bold text-white mono">Edge AI R&D</div>
-                <div class="text-xs text-slate-400 mt-1">Offline Local AI & Model Optimization</div>
-            </div>
-            <div>
-                <div class="text-2xl font-bold text-white mono">BSc in CSE</div>
-                <div class="text-xs text-slate-400 mt-1">AIUB • CGPA 3.38 / 4.00</div>
-            </div>
+
         </div>
     </section>
 
     <!-- Experience Section -->
     <section id="experience" class="py-20 px-6 max-w-6xl mx-auto border-t border-slate-800/60">
-        <div class="flex items-center gap-3 mb-10">
-            <span class="text-sky-400 mono text-sm">01.</span>
-            <h2 class="text-3xl font-bold text-white">Industry Experience</h2>
+        <div class="flex items-center justify-between mb-10">
+            <div class="flex items-center gap-3">
+                <span class="text-sky-400 mono text-sm">01 //</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Industry Experience</h2>
+            </div>
+            <span class="hidden sm:inline text-xs mono text-slate-500">PRODUCTION & R&D</span>
         </div>
 
-        <div class="glass-card rounded-2xl p-8">
+        <div class="spotlight-card rounded-2xl p-7 sm:p-8">
             <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
                 <div>
+                    <div class="inline-block px-2.5 py-0.5 rounded bg-sky-500/10 text-sky-400 text-xs mono mb-2">CURRENT ROLE</div>
                     <h3 class="text-xl font-bold text-white">Full-Stack & AI/ML Research Developer (RAG Specialist)</h3>
-                    <p class="text-sky-400 font-medium mt-1">Tappware Solutions Limited • Dhaka, Bangladesh</p>
+                    <p class="text-slate-300 font-medium mt-1">Tappware Solutions Limited • Dhaka, Bangladesh</p>
                 </div>
-                <span class="mt-2 md:mt-0 px-3 py-1 rounded-md bg-slate-800 text-slate-300 text-xs mono border border-slate-700">
+                <span class="mt-3 md:mt-0 px-3 py-1 rounded-lg bg-slate-900 text-sky-300 text-xs mono border border-slate-700">
                     Oct 2026 – Present
                 </span>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6 mt-6">
-                <!-- Workstream 1 -->
-                <div class="bg-slate-900/70 p-5 rounded-xl border border-slate-800">
-                    <div class="flex items-center gap-2 text-indigo-400 font-semibold mb-2">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-[#080c17] p-5 rounded-xl border border-slate-800/90">
+                    <div class="flex items-center gap-2 text-indigo-400 font-semibold text-sm mb-2">
                         <i class="fa-solid fa-microchip"></i>
                         <span>OSMOS — Hardware-Integrated Local AI</span>
                     </div>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
-                        Researching private, offline-capable AI architectures, open-source LLM optimization, and adaptive resource allocation for constrained on-device inference.
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                        Architecting offline-capable, privacy-first local AI workflows. Benchmarking open-source model quantization, hardware compatibility, and adaptive memory allocation for edge inference.
                     </p>
-                    <div class="flex flex-wrap gap-2 text-xs mono text-slate-300">
-                        <span class="px-2 py-0.5 bg-slate-800 rounded">Edge AI</span>
-                        <span class="px-2 py-0.5 bg-slate-800 rounded">Local Inference</span>
-                        <span class="px-2 py-0.5 bg-slate-800 rounded">System Architecture</span>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] mono text-slate-300">
+                        <span class="px-2 py-0.5 bg-slate-800/90 rounded">Edge Inference</span>
+                        <span class="px-2 py-0.5 bg-slate-800/90 rounded">Local LLMs</span>
+                        <span class="px-2 py-0.5 bg-slate-800/90 rounded">Resource Optimization</span>
                     </div>
                 </div>
 
-                <!-- Workstream 2 -->
-                <div class="bg-slate-900/70 p-5 rounded-xl border border-slate-800">
+                <div class="bg-[#080c17] p-5 rounded-xl border border-slate-800/90">
                     <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-2 text-emerald-400 font-semibold">
-                            <i class="fa-solid fa-layer-group"></i>
-                            <span>PathShomogro — Full-Stack Platform</span>
+                        <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span>PathShomogro — Full-Stack Web System</span>
                         </div>
-                        <a href="https://gitlab.com/tapp-research/path-shomogro.git" target="_blank" class="text-xs text-slate-400 hover:text-white">
-                            <i class="fa-brands fa-gitlab"></i> Repo
+                        <a href="https://gitlab.com/tapp-research/path-shomogro.git" target="_blank" class="text-xs mono text-orange-400 hover:underline flex items-center gap-1">
+                            <i class="fa-brands fa-gitlab"></i> GitLab
                         </a>
                     </div>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
-                        Developing multi-role web application modules with authentication, Role-Based Access Control (RBAC), database design, integration testing, and GitLab CI workflows.
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                        Engineering multi-role web modules using Django REST and React. Implemented authentication, granular RBAC permissions, relational schema design, and regression testing.
                     </p>
-                    <div class="flex flex-wrap gap-2 text-xs mono text-slate-300">
-                        <span class="px-2 py-0.5 bg-slate-800 rounded">Django</span>
-                        <span class="px-2 py-0.5 bg-slate-800 rounded">React</span>
-                        <span class="px-2 py-0.5 bg-slate-800 rounded">REST APIs</span>
-                        <span class="px-2 py-0.5 bg-slate-800 rounded">RBAC</span>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] mono text-slate-300">
+                        <span class="px-2 py-0.5 bg-slate-800/90 rounded">Django</span>
+                        <span class="px-2 py-0.5 bg-slate-800/90 rounded">React</span>
+                        <span class="px-2 py-0.5 bg-slate-800/90 rounded">RBAC</span>
+                        <span class="px-2 py-0.5 bg-slate-800/90 rounded">REST APIs</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Section with Interactive Architecture Blueprints -->
     <section id="projects" class="py-20 px-6 max-w-6xl mx-auto border-t border-slate-800/60">
-        <div class="flex items-center gap-3 mb-4">
-            <span class="text-sky-400 mono text-sm">02.</span>
-            <h2 class="text-3xl font-bold text-white">Featured Engineering & AI Projects</h2>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+            <div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sky-400 mono text-sm">02 //</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Engineered Systems</h2>
+                </div>
+                <p class="text-sm text-slate-400 mt-2">Click <span class="text-sky-400 mono">"Architecture"</span> on any project to inspect its internal data flow.</p>
+            </div>
         </div>
-        <p class="text-slate-400 mb-10 max-w-2xl">Production-oriented AI pipelines, retrieval engines, and full-stack software engineered with automated testing and containerization.</p>
 
         <div class="grid md:grid-cols-2 gap-6">
             <!-- Project 1: DocuSense -->
-            <div class="glass-card rounded-2xl p-7 flex flex-col justify-between border-sky-500/30">
+            <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
                 <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <span class="px-2.5 py-1 text-xs font-semibold bg-sky-500/15 text-sky-400 rounded-md mono">FLAGSHIP RAG SERVICE</span>
-                        <a href="https://github.com/rafsanoo1" target="_blank" class="text-slate-400 hover:text-white text-lg">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-sky-500/15 text-sky-400 rounded mono">RAG MICROSERVICE</span>
+                        <div class="flex items-center gap-3">
+                            <button onclick="toggleArch('arch-docusense')" class="text-xs mono px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-500/20 text-sky-300 border border-slate-700 transition">
+                                <i class="fa-solid fa-diagram-project mr-1"></i> Architecture
+                            </button>
+                            <a href="https://github.com/rafsanoo1" target="_blank" class="text-slate-400 hover:text-white text-lg">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
                     </div>
+
                     <h3 class="text-xl font-bold text-white mb-2">DocuSense — Retrieval-Augmented Generation API</h3>
                     <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Built a high-precision document Q&A engine supporting runtime indexing of PDF, TXT, and Markdown files using 384-dimensional BGE embeddings, FAISS top-k vector retrieval, and local Qwen3 inference via Ollama.
+                        Document Q&A API supporting runtime indexing of PDF, TXT, and Markdown using 384d BGE embeddings, FAISS vector search, and local Qwen3 inference via Ollama.
                     </p>
-                    <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
-                        <li><i class="fa-solid fa-check text-sky-400 mr-2"></i>Calibrated similarity thresholds to reject unsupported queries (hallucination guardrail)</li>
-                        <li><i class="fa-solid fa-check text-sky-400 mr-2"></i>Returns granular source attribution, similarity scores & token usage</li>
-                        <li><i class="fa-solid fa-check text-sky-400 mr-2"></i>Docker Compose deployment validated with 14 passing pytest suites</li>
+
+                    <!-- Collapsible Architecture Diagram -->
+                    <div id="arch-docusense" class="hidden mb-4 p-3.5 rounded-xl bg-[#05080f] border border-sky-500/30 text-[11px] mono text-slate-300">
+                        <div class="text-sky-400 mb-1.5 font-semibold">// PIPELINE DATA FLOW</div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2 py-1 bg-slate-800 rounded">PDF/TXT/MD</span>
+                            <span class="text-sky-400">→</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded">BGE-384d</span>
+                            <span class="text-sky-400">→</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded">FAISS Top-K</span>
+                            <span class="text-sky-400">→</span>
+                            <span class="px-2 py-1 bg-amber-500/20 text-amber-300 rounded">Score Gate</span>
+                            <span class="text-sky-400">→</span>
+                            <span class="px-2 py-1 bg-emerald-500/20 text-emerald-300 rounded">Qwen3 + Citations</span>
+                        </div>
+                    </div>
+
+                    <ul class="text-xs text-slate-300 space-y-1.5 mb-5">
+                        <li><i class="fa-solid fa-angle-right text-sky-400 mr-2"></i>Similarity threshold rejects unsupported queries before LLM inference</li>
+                        <li><i class="fa-solid fa-angle-right text-sky-400 mr-2"></i>Returns source attribution, similarity scores & token telemetry</li>
+                        <li><i class="fa-solid fa-angle-right text-sky-400 mr-2"></i>Docker Compose containerized with 14 passing pytest suites</li>
                     </ul>
                 </div>
-                <div class="flex flex-wrap gap-2 text-xs mono text-sky-300 pt-4 border-t border-slate-800">
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">Python</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">FastAPI</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">FAISS</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">BGE Embeddings</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">Qwen3 / Ollama</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">Docker</span>
+
+                <div class="flex flex-wrap gap-1.5 text-[11px] mono text-sky-300 pt-4 border-t border-slate-800/80">
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">FastAPI</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">FAISS</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">BGE Embeddings</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">Qwen3</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">Docker</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">pytest</span>
                 </div>
             </div>
 
             <!-- Project 2: Safe Route AI -->
-            <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
                 <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <span class="px-2.5 py-1 text-xs font-semibold bg-purple-500/15 text-purple-400 rounded-md mono">APPLIED ML & GRAPH SEARCH</span>
-                        <a href="https://github.com/rafsanoo1" target="_blank" class="text-slate-400 hover:text-white text-lg">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-purple-500/15 text-purple-400 rounded mono">PREDICTIVE ML + GRAPH</span>
+                        <div class="flex items-center gap-3">
+                            <button onclick="toggleArch('arch-saferoute')" class="text-xs mono px-2.5 py-1 rounded bg-slate-800 hover:bg-purple-500/20 text-purple-300 border border-slate-700 transition">
+                                <i class="fa-solid fa-diagram-project mr-1"></i> Architecture
+                            </button>
+                            <a href="https://github.com/rafsanoo1" target="_blank" class="text-slate-400 hover:text-white text-lg">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Safe Route Using AI — Predictive Navigation</h3>
+
+                    <h3 class="text-xl font-bold text-white mb-2">Safe Route Using AI — Spatial Risk Routing</h3>
                     <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Engineered a spatial road-risk prediction system trained on historical crime datasets. Combined LightGBM risk scoring with custom-weighted A* graph pathfinding on real road networks to balance travel distance and safety.
+                        Spatial road-risk prediction engine trained on historical crime data. Integrates LightGBM risk probabilities with custom-weighted A* graph pathfinding to optimize route safety vs. distance.
                     </p>
-                    <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
-                        <li><i class="fa-solid fa-check text-purple-400 mr-2"></i>Extracted real-world urban road graphs using OSMnx & NetworkX</li>
-                        <li><i class="fa-solid fa-check text-purple-400 mr-2"></i>Dynamic edge-cost optimization for multi-objective safe routing</li>
+
+                    <div id="arch-saferoute" class="hidden mb-4 p-3.5 rounded-xl bg-[#05080f] border border-purple-500/30 text-[11px] mono text-slate-300">
+                        <div class="text-purple-400 mb-1.5 font-semibold">// SPATIAL GRAPH PIPELINE</div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2 py-1 bg-slate-800 rounded">Crime Logs</span>
+                            <span class="text-purple-400">→</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded">LightGBM Risk</span>
+                            <span class="text-purple-400">→</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded">OSMnx Graph</span>
+                            <span class="text-purple-400">→</span>
+                            <span class="px-2 py-1 bg-purple-500/20 text-purple-300 rounded">Weighted A* Path</span>
+                        </div>
+                    </div>
+
+                    <ul class="text-xs text-slate-300 space-y-1.5 mb-5">
+                        <li><i class="fa-solid fa-angle-right text-purple-400 mr-2"></i>Real urban street topology modeling via OSMnx & NetworkX</li>
+                        <li><i class="fa-solid fa-angle-right text-purple-400 mr-2"></i>Multi-objective heuristic balancing travel time and safety</li>
                     </ul>
                 </div>
-                <div class="flex flex-wrap gap-2 text-xs mono text-purple-300 pt-4 border-t border-slate-800">
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">LightGBM</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">OSMnx</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">NetworkX</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">A* Algorithm</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">Python</span>
+
+                <div class="flex flex-wrap gap-1.5 text-[11px] mono text-purple-300 pt-4 border-t border-slate-800/80">
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">Python</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">LightGBM</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">OSMnx</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">NetworkX</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">A* Search</span>
                 </div>
             </div>
 
             <!-- Project 3: PathShomogro -->
-            <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
                 <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <span class="px-2.5 py-1 text-xs font-semibold bg-emerald-500/15 text-emerald-400 rounded-md mono">FULL-STACK ARCHITECTURE</span>
-                        <a href="https://gitlab.com/tapp-research/path-shomogro.git" target="_blank" class="text-slate-400 hover:text-white text-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 rounded mono">FULL-STACK PLATFORM</span>
+                        <a href="https://gitlab.com/tapp-research/path-shomogro.git" target="_blank" class="text-slate-400 hover:text-orange-400 text-lg">
                             <i class="fa-brands fa-gitlab"></i>
                         </a>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">PathShomogro — Multi-Role Web Platform</h3>
+                    <h3 class="text-xl font-bold text-white mb-2">PathShomogro — Multi-Role Web Application</h3>
                     <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Full-stack web architecture built with a Django REST backend and React frontend. Features granular Role-Based Access Control (RBAC), structured relational modeling, and automated regression testing.
+                        Production web platform engineered with Django REST backend and React frontend, featuring Role-Based Access Control (RBAC), structured relational storage, and automated testing.
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-2 text-xs mono text-emerald-300 pt-4 border-t border-slate-800">
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">Django</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">React</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">REST API</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">SQLite / SQL</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">GitLab</span>
+                <div class="flex flex-wrap gap-1.5 text-[11px] mono text-emerald-300 pt-4 border-t border-slate-800/80">
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">Django</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">React</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">REST API</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">RBAC</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">GitLab</span>
                 </div>
             </div>
 
             <!-- Project 4: BillBuddy -->
-            <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
                 <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <span class="px-2.5 py-1 text-xs font-semibold bg-amber-500/15 text-amber-400 rounded-md mono">ENTERPRISE 3-TIER WEB</span>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-amber-500/15 text-amber-400 rounded mono">3-TIER ENTERPRISE</span>
                         <a href="https://github.com/rafsanoo1" target="_blank" class="text-slate-400 hover:text-white text-lg">
                             <i class="fa-brands fa-github"></i>
                         </a>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">BillBuddy — Automated Payment & Bill Tracker</h3>
+                    <h3 class="text-xl font-bold text-white mb-2">BillBuddy — Automated Payment & Reminder System</h3>
                     <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Developed a 3-tier enterprise application using C# and ASP.NET Core MVC backed by SQL Server, featuring automated scheduling logic for recurring bill reminders and payment status tracking.
+                        3-tier enterprise financial tracker built with C# and ASP.NET Core MVC over SQL Server, implementing automated recurring reminder workflows and payment lifecycle state tracking.
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-2 text-xs mono text-amber-300 pt-4 border-t border-slate-800">
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">C#</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">ASP.NET Core</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">Entity Framework</span>
-                    <span class="px-2 py-1 bg-slate-800/90 rounded">SQL Server</span>
+                <div class="flex flex-wrap gap-1.5 text-[11px] mono text-amber-300 pt-4 border-t border-slate-800/80">
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">C#</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">ASP.NET Core</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">EF Core</span>
+                    <span class="px-2 py-0.5 bg-slate-800/90 rounded">SQL Server</span>
                 </div>
             </div>
         </div>
@@ -282,87 +435,162 @@
     <!-- Tech Stack Section -->
     <section id="skills" class="py-20 px-6 max-w-6xl mx-auto border-t border-slate-800/60">
         <div class="flex items-center gap-3 mb-10">
-            <span class="text-sky-400 mono text-sm">03.</span>
-            <h2 class="text-3xl font-bold text-white">Technical Arsenal</h2>
+            <span class="text-sky-400 mono text-sm">03 //</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Technical Arsenal</h2>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-lg font-bold text-sky-400 mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-brain"></i> AI, RAG & Machine Learning
+            <div class="spotlight-card p-6 rounded-2xl">
+                <h3 class="text-base font-bold text-sky-400 mb-4 flex items-center gap-2 mono">
+                    <i class="fa-solid fa-brain"></i> AI, RAG & ML
                 </h3>
                 <div class="flex flex-wrap gap-2 text-xs mono">
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Python</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">PyTorch</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">RAG Pipelines</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">FAISS Vector Store</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">BGE Embeddings</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Sentence Transformers</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Qwen3 / Ollama</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">LightGBM</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">NLP & Semantic Search</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">Python</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">PyTorch</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">RAG Pipelines</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">FAISS</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">BGE Embeddings</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">Sentence Transformers</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">Qwen3 / Ollama</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">LightGBM</span>
                 </div>
             </div>
 
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-lg font-bold text-indigo-400 mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-server"></i> Backend & DevOps
+            <div class="spotlight-card p-6 rounded-2xl">
+                <h3 class="text-base font-bold text-indigo-400 mb-4 flex items-center gap-2 mono">
+                    <i class="fa-solid fa-server"></i> Backend & Ops
                 </h3>
                 <div class="flex flex-wrap gap-2 text-xs mono">
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">FastAPI</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Django</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">REST APIs</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Docker & Compose</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Uvicorn</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">pytest</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Git & GitLab</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">Postman</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">FastAPI</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">Django</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">REST APIs</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">Docker & Compose</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">Uvicorn</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">pytest</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">Git / GitLab</span>
                 </div>
             </div>
 
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-lg font-bold text-emerald-400 mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-database"></i> Full-Stack & Databases
+            <div class="spotlight-card p-6 rounded-2xl">
+                <h3 class="text-base font-bold text-emerald-400 mb-4 flex items-center gap-2 mono">
+                    <i class="fa-solid fa-database"></i> Full-Stack & Data
                 </h3>
                 <div class="flex flex-wrap gap-2 text-xs mono">
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">React</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">JavaScript (ES6+)</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">C# / ASP.NET Core</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">PostgreSQL</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">MySQL</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">SQL Server</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">SQLite</span>
-                    <span class="px-3 py-1.5 bg-slate-800/90 rounded-lg border border-slate-700">RBAC & Auth</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">React</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">JavaScript (ES6+)</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">C# / ASP.NET Core</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">PostgreSQL</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">SQL Server</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">MySQL / SQLite</span>
+                    <span class="px-2.5 py-1 bg-slate-900 rounded border border-slate-800">RBAC Security</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact / Footer -->
+    <!-- Contact Footer -->
     <footer id="contact" class="py-20 px-6 max-w-4xl mx-auto text-center border-t border-slate-800/60">
-        <span class="text-sky-400 mono text-sm">04. What's Next?</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Let's Build Intelligent Systems</h2>
-        <p class="text-slate-400 max-w-xl mx-auto mb-8">
-            Looking for an engineer to build custom RAG pipelines, local LLM deployments, or scalable full-stack web apps? Reach out directly for full-time opportunities or freelance contracts.
+        <span class="text-sky-400 mono text-xs">04 // INITIALIZE CONNECTION</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Ready to Build Production AI?</h2>
+        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto mb-8">
+            Available for full-time AI/ML Engineering roles, custom RAG pipeline consulting, and full-stack software development.
         </p>
 
-        <div class="flex flex-wrap justify-center gap-4 mb-12">
-            <a href="mailto:rafsan4576@gmail.com" class="px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition">
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <a href="mailto:rafsan4576@gmail.com" class="px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold transition">
                 <i class="fa-solid fa-envelope mr-2"></i> rafsan4576@gmail.com
             </a>
-            <a href="tel:+8801552325481" class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium transition">
-                <i class="fa-solid fa-phone mr-2 text-sky-400"></i> +880 1552325481
+            <button onclick="copyEmail()" class="px-5 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm mono transition">
+                <i class="fa-regular fa-copy mr-1.5 text-sky-400"></i> Copy Email
+            </button>
+            <a href="tel:+8801552325481" class="px-5 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm mono transition">
+                <i class="fa-solid fa-phone mr-1.5 text-emerald-400"></i> +880 1552325481
             </a>
         </div>
 
-        <div class="flex justify-center space-x-6 text-slate-400 text-xl mb-6">
-            <a href="https://github.com/rafsanoo1" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-github"></i></a>
-            <a href="https://linkedin.com/in/ali-hashemi-rafsanjani" target="_blank" class="hover:text-sky-400 transition"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://gitlab.com/tapp-research/path-shomogro.git" target="_blank" class="hover:text-orange-400 transition"><i class="fa-brands fa-gitlab"></i></a>
-            <a href="https://app.easy.jobs/profile/ali-hashemi-rafsanjani" target="_blank" class="hover:text-indigo-400 transition"><i class="fa-solid fa-briefcase"></i></a>
-        </div>
-        <p class="text-xs text-slate-500 mono">Designed & Engineered by Ali Hashemi Rafsanjani • Dhaka, Bangladesh</p>
+        <p class="text-xs text-slate-500 mono">Ali Hashemi Rafsanjani • BSc CSE (AIUB) • Dhaka, Bangladesh</p>
     </footer>
 
+    <script>
+        // Mouse Spotlight Effect on Cards
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // Toggle Architecture Blueprints
+        function toggleArch(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // Copy Email Toast
+        function copyEmail() {
+            navigator.clipboard.writeText('rafsan4576@gmail.com');
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2500);
+        }
+
+        // Interactive RAG Pipeline Simulation Data
+        const ragScenarios = [
+            {
+                query: "What RAG stack does Ali use?",
+                score: "0.89",
+                status: "PASSED_THRESHOLD",
+                statusColor: "text-emerald-400",
+                source: "docusense_architecture.md [chunk #2]",
+                tokens: "142 prompt / 48 completion",
+                answer: "Ali builds end-to-end RAG APIs using FastAPI, 384-dimensional BGE embeddings, FAISS vector indexing, and local Qwen3 inference via Ollama—containerized with Docker and verified via pytest."
+            },
+            {
+                query: "Tell me about Tappware R&D",
+                score: "0.84",
+                status: "PASSED_THRESHOLD",
+                statusColor: "text-emerald-400",
+                source: "experience_tappware.pdf [chunk #1]",
+                tokens: "128 prompt / 52 completion",
+                answer: "At Tappware Solutions, Ali works across two tracks: researching offline edge-AI & local LLM optimization (OSMOS) and developing full-stack Django/React modules with RBAC (PathShomogro)."
+            },
+            {
+                query: "What is Bitcoin's price today?",
+                score: "0.19",
+                status: "REJECTED_BY_GUARDRAIL",
+                statusColor: "text-rose-400",
+                source: "none (below 0.62 cosine threshold)",
+                tokens: "0 completion tokens saved",
+                answer: "[GUARDRAIL TRIGGERED]: Query similarity (0.19) is below threshold (0.62). Inference aborted before LLM call to prevent hallucination."
+            }
+        ];
+
+        function runRagDemo(index) {
+            const out = document.getElementById('rag-output');
+            const data = ragScenarios[index];
+            
+            out.innerHTML = `<div class="text-sky-400 animate-pulse">&gt; Embedding query with BAAI/bge-small-en (384d) & searching FAISS index...</div>`;
+            
+            setTimeout(() => {
+                out.innerHTML = `
+                    <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-800">
+                        <span>DECISION: <span class="${data.statusColor} font-bold">${data.status}</span></span>
+                        <span>COSINE SCORE: <span class="text-white font-bold">${data.score}</span> / 0.62</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400">
+                        <span class="text-indigo-400">SOURCE:</span> ${data.source} • <span class="text-slate-500">${data.tokens}</span>
+                    </div>
+                    <div class="text-slate-200 leading-relaxed pt-1">
+                        <span class="text-sky-400">&gt;</span> ${data.answer}
+                    </div>
+                `;
+            }, 350);
+        }
+    </script>
 </body>
 </html>
